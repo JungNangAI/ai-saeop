@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@900&family=Gaegu:wght@700&display=swap">
+<title>중랑 AI랑</title>
+<meta name="claude:search" content="중랑구 주민에게 AI 소식을 알리는 누리집. 첫 탭은 국가·서울시·중랑구 AI 사업을 '나는 청년·어르신·소상공인'으로 골라 보고 마감이 가까운 사업을 맨 위에 크게 보여 주며, 정부24에서 매주 자동으로 모은 사업도 싣는다. 둘째 탭은 생활 속 서른 가지 장면마다 AI에게 그대로 말하면 되는 한마디를 분야별 말풍선 카드로 보여 주고, 사용수칙 두부와 가족 목소리 사기 대처법, 퀴즈, 다섯 교시 지도를 담는다. 흰 바탕에 중랑구 상징 3색을 쓴 휴대전화 화면 기준의 안내 페이지.">
+<style>
+/* 중랑 3색: 파랑 = 사업·정보, 녹색 = 확인·단계, 자주 = 지금·주의. 흰 바탕 한 가지 테마. 휴대전화 한 줄이 기준 */
+:root{color-scheme:light;--paper:#FFFFFF;--card:#F5F7FB;--ink:#14202B;--mute:#5A6772;--line:#E1E6EC;
+--blue:#00559C;--blue-soft:#E8F1FA;--green:#0E6538;--green-soft:#E6F2EB;--plum:#9C1B85;--plum-soft:#F8EAF5;--navy:#1F2A44;--lit:#FFD45E;--sun:#FFF3C4;
+--num:'Outfit','Pretendard',sans-serif;--hand:'Gaegu','Pretendard',sans-serif;
+--body:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:900;letter-spacing:-.045em;line-height:1.22}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 머리 */
+.top{position:relative;overflow:hidden;padding:22px 0 16px}
+.top::after{content:"";position:absolute;right:-80px;top:-100px;width:250px;height:250px;border-radius:50%;background:var(--sun)}
+.top .wrap{position:relative;z-index:1}
+.eyebrow{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:900}
+.draft{border:1.5px solid var(--plum);color:var(--plum);border-radius:99px;padding:0 10px;font-size:13px}
+.eyebrow .slogan{margin-left:auto;height:26px;width:auto;display:block}
+.top h1{font-size:clamp(32px,8vw,48px);margin-top:6px}
+.top h1 em{font-style:normal;color:var(--blue)}
+.top p{margin-top:6px;color:var(--mute);font-size:16px;max-width:30em}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tool{appearance:none;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:5px 14px;font-size:15px;font-weight:900;cursor:pointer}
+.tool[aria-pressed="true"]{background:var(--ink);color:#fff}
+html.big body{font-size:20px}
+html.big .rows,html.big .zone li,html.big .dubu li{font-size:19px}
+html.big .bubble{font-size:21px}
+.scan{margin:0 0 14px;background:var(--card);border-radius:18px;padding:2px 14px}
+.scan>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;font-weight:700;color:var(--mute);display:flex;gap:6px;align-items:center}
+.scan>summary::-webkit-details-marker{display:none}
+.scan>summary b{color:var(--ink)}
+.scan>summary::after{content:"어디를 봤나";margin-left:auto;color:var(--blue);font-weight:900}
+.scan ul{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.scan li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
+.scan li b{color:var(--blue)}
+
+/* 큰 탭 */
+.tabs{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:2px solid var(--ink)}
+.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px}
+.tabbtn{display:block;text-align:center;text-decoration:none;border:2px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0;background:var(--card);padding:10px 6px 8px;font-weight:900;letter-spacing:-.045em;font-size:clamp(16px,4.5vw,22px);line-height:1.25}
+.tabbtn small{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.tabbtn[aria-selected="true"]{color:#fff}
+.tabbtn[aria-selected="true"] small{color:#fff}
+.tabbtn[aria-selected="true"][data-tab="money"]{background:var(--blue);border-color:var(--blue)}
+.tabbtn[aria-selected="true"][data-tab="power"]{background:var(--green);border-color:var(--green)}
+.panel{padding:20px 0 40px;scroll-margin-top:84px}
+
+/* 공통 조각 */
+.lead{font-size:clamp(21px,5.4vw,28px);font-weight:900;letter-spacing:-.04em;line-height:1.3;margin-bottom:12px}
+.lead em{font-style:normal;color:var(--c,var(--blue))}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pill{appearance:none;border:0;border-radius:99px;background:var(--card);color:var(--ink);padding:9px 16px;font-size:16px;font-weight:900;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.pill b{font-family:var(--num);font-size:14px;color:var(--mute)}
+.pill[aria-pressed="true"]{background:var(--navy);color:#fff}
+.pill[aria-pressed="true"] b{color:var(--lit)}
+.pick.small .pill{padding:5px 13px;font-size:14.5px;font-weight:700}
+.badge{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13.5px;font-weight:700}
+.b-org{background:var(--blue-soft);color:var(--blue)}
+.b-open{color:var(--green);border:1.5px solid currentColor}
+.b-wait{color:var(--plum);border:1.5px solid currentColor}
+.b-closed,.b-sample{color:var(--mute);border:1.5px solid currentColor}
+.b-ok{background:var(--green-soft);color:var(--green)}
+.b-chk{color:var(--plum);border:1.5px dashed currentColor}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.empty{color:var(--mute);padding:10px 0}
+.btn{display:inline-block;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:900;font-size:16px;border:2px solid var(--blue);color:var(--blue)}
+.btn.main{background:var(--blue);color:#fff}
+.src{font-size:13.5px;color:var(--mute);margin-top:8px}
+
+/* 돈이 되는 AI */
+.spot{position:relative;overflow:hidden;background:var(--blue);color:#fff;border-radius:28px;padding:20px 20px 22px;margin:14px 0 18px;box-shadow:0 18px 36px rgba(0,85,156,.24)}
+.spot::after{content:"";position:absolute;right:-50px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.1)}
+.spot>*{position:relative;z-index:1}
+.spot .k{font-weight:900;font-size:15px;color:var(--lit)}
+.spot .d{font-family:var(--num);font-size:clamp(54px,15vw,84px);line-height:1;margin:2px 0 4px}
+.spot .d small{font-family:var(--body);font-size:20px;font-weight:900;margin-left:6px}
+.spot h2{font-size:clamp(26px,6.6vw,36px)}
+.spot p{margin:6px 0 14px;font-size:17px;font-weight:700}
+.spot .btn{background:#fff;border-color:#fff;color:var(--blue)}
+.spot .btn.ghost{background:transparent;color:#fff}
+.spot details.more>summary{color:#fff}
+.spot .rows dt{color:var(--lit)}
+.spot .note{color:#fff;border-left-color:rgba(255,255,255,.5)}
+.spot .src{color:#fff}
+.spot .rows{margin-bottom:4px}
+.biz{background:var(--card);border-radius:22px;border-top:8px solid var(--blue);padding:15px 18px 16px}
+.biz.sample{border-top-color:var(--line)}
+.bizhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dday{margin-left:auto;font-family:var(--num);font-size:15px;color:var(--plum)}
+.biz h3{font-size:24px;margin-top:8px}
+.gist{font-weight:700;margin-top:4px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.who span{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:0 9px;color:var(--mute)}
+details.more{margin-top:10px}
+details.more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:15.5px;color:var(--blue);padding:4px 0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"＋";font-weight:900}
+details.more[open]>summary::after{content:"－"}
+.rows{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:5px 12px;margin:8px 0 0;font-size:16px}
+.rows dt{color:var(--blue);font-weight:700}
+.rows dd{margin:0}
+.note{font-size:14.5px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.autobox{margin-top:22px;border:2px dashed var(--line);border-radius:22px;padding:4px 14px 14px}
+.autobox>summary{cursor:pointer;list-style:none;padding:12px 4px;font-weight:900;font-size:18px;display:flex;gap:8px;align-items:center}
+.autobox>summary::-webkit-details-marker{display:none}
+.autobox>summary b{font-family:var(--num);color:var(--blue);font-size:22px}
+.autobox>summary::after{content:"펼치기";margin-left:auto;font-size:14px;color:var(--blue)}
+.autobox[open]>summary::after{content:"접기"}
+.autobox>p{font-size:14.5px;color:var(--mute);margin:0 4px 12px}
+
+/* 힘이 되는 AI */
+#power{--c:var(--green)}
+.start{background:var(--green);color:#fff;border-radius:28px;padding:18px 18px 20px;margin-bottom:16px;box-shadow:0 18px 36px rgba(14,101,56,.22)}
+.start h2{font-size:clamp(24px,6.2vw,32px)}
+.start>p{margin:4px 0 12px;font-size:16.5px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.way{background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;text-decoration:none;display:block}
+.way small{display:block;font-size:13.5px;font-weight:900;color:var(--green)}
+.way strong{display:block;font-family:var(--num);font-size:30px;line-height:1.1}
+.way span{font-size:15px;color:var(--mute)}
+.subnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border-radius:18px;padding:6px;margin-bottom:18px}
+.subbtn{appearance:none;border:0;background:transparent;border-radius:13px;padding:10px 4px;font-size:clamp(14.5px,3.9vw,17px);font-weight:900;letter-spacing:-.03em;color:var(--mute);cursor:pointer}
+.subbtn[aria-selected="true"]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(20,32,43,.12)}
+.today{background:var(--sun);border-radius:26px;padding:16px 18px 18px;margin-bottom:16px}
+.today .k{font-family:var(--hand);font-size:22px;line-height:1.1;color:var(--plum)}
+.today h3{font-size:clamp(22px,5.6vw,28px);margin:2px 0 10px}
+.search{width:100%;border:2px solid var(--ink);border-radius:16px;padding:12px 16px;font:700 17px var(--body);margin-bottom:10px;background:#fff;color:var(--ink)}
+.search::placeholder{color:var(--mute);font-weight:500}
+.say{background:var(--card);border-radius:22px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.say .scene{align-self:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px 14px 14px 4px;padding:3px 12px;font-size:14.5px;font-weight:700;color:var(--mute)}
+.say h3{font-size:20px}
+.bubble{position:relative;background:var(--cc,var(--green));color:#fff;border-radius:20px 20px 4px 20px;padding:12px 14px 12px;font-size:18px;font-weight:700;line-height:1.45}
+.bubble small{display:block;font-size:12.5px;font-weight:900;opacity:.85;margin-bottom:2px}
+.sayfoot{display:flex;gap:8px;align-items:flex-start}
+.warn{flex:1;font-size:14.5px;color:var(--plum);font-weight:700}
+.copy{appearance:none;margin-left:auto;flex:none;border:2px solid var(--ink);background:#fff;border-radius:99px;padding:5px 14px;font-size:14.5px;font-weight:900;cursor:pointer;color:var(--ink)}
+.copy.done{background:var(--ink);color:#fff}
+.block{background:var(--card);border-radius:22px;border-top:8px solid var(--green);padding:16px 18px 18px;margin-bottom:16px}
+.block h2{font-size:25px}
+.block>p{margin:4px 0 12px;color:var(--mute);font-size:16px}
+.dubu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.dubu>div{border-radius:16px;padding:12px 14px 14px}
+.do{background:var(--blue-soft)}.dont{background:var(--plum-soft)}
+.dubu h3{font-size:21px}.do h3{color:var(--blue)}.dont h3{color:var(--plum)}
+.dubu h3 small{font-size:13px;color:var(--ink);margin-left:6px;letter-spacing:0}
+.dubu ol{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;counter-reset:n}
+.dubu li{counter-increment:n;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:16.5px;font-weight:500}
+.dubu li::before{content:counter(n);width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.do li::before{background:var(--blue)}.dont li::before{background:var(--plum)}
+.flow{margin-top:12px;padding:10px 14px;border-radius:14px;background:#fff;font-size:16.5px;font-weight:700}
+.flow b{color:var(--green);margin-right:8px}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--green-soft);border-radius:16px;padding:12px 14px}
+.steps li::before{content:counter(s) "단계";display:block;font-size:13px;font-weight:700;color:var(--green)}
+.steps strong{display:block;font-size:19px}
+.steps span{font-size:15.5px;color:var(--mute)}
+.call{margin-top:12px;font-size:16px}
+.quiz{background:var(--plum);color:#fff;border-radius:28px;padding:20px 20px 22px;margin-bottom:16px;box-shadow:0 18px 36px rgba(156,27,133,.22)}
+.qtop{display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:15.5px}
+.qtop b{color:var(--lit);font-family:var(--num)}
+.qq{font-size:clamp(22px,5.6vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.28;margin:10px 0 14px;text-wrap:balance}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtn{appearance:none;border:0;border-radius:18px;background:#fff;color:var(--ink);font:900 34px/1.1 var(--num);padding:12px 8px 10px;cursor:pointer}
+.qbtn small{display:block;font:700 14px var(--body);color:var(--mute);margin-top:2px}
+.qres{background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px 16px}
+.qres strong{font-size:22px;font-weight:900}
+.qres .ok{color:var(--green)}.qres .no{color:var(--plum)}
+.qres p{margin:4px 0 12px;font-size:17px}
+.qnext{appearance:none;border:0;border-radius:12px;background:var(--navy);color:#fff;font:900 17px var(--body);padding:10px 18px;cursor:pointer}
+.qscore{font-family:var(--num);font-size:64px;line-height:1;color:var(--lit);margin:8px 0 4px}
+.qscore small{font-size:26px;color:#fff}
+.qend{font-size:19px;font-weight:700;margin-bottom:14px}
+.quiz :focus-visible{outline-color:var(--lit)}
+.mapbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:900;font-size:16px}
+.mapbar .track{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.mapbar .track i{display:block;height:100%;background:var(--green);transition:width .3s}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px 16px}
+.zone{background:#fff;border:2.5px solid var(--ink);border-radius:18px 22px 16px 24px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.zone:nth-child(odd){transform:rotate(-.5deg)}.zone:nth-child(even){transform:rotate(.4deg)}
+.zone.done{background:var(--green-soft)}
+.zhead{display:flex;align-items:flex-end;gap:10px}
+.znum{font-family:var(--num);font-size:54px;line-height:.85;color:var(--zc)}
+.zweek{font-family:var(--hand);font-size:22px;line-height:1;color:var(--mute)}
+.zone svg.doodle{margin-left:auto;flex:none}
+.zone h3{font-size:24px}.zone h3 b{color:var(--zc)}
+.zsub{font-family:var(--hand);font-size:21px;line-height:1.2;color:var(--mute)}
+.zone ol{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;counter-reset:z}
+.zone li{counter-increment:z;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;font-size:16.5px}
+.zone li::before{content:counter(z) ".";font-weight:900;color:var(--zc)}
+.zhw{padding:8px 12px;border:2px dashed var(--ink);border-radius:12px;font-family:var(--hand);font-size:20px;line-height:1.25}
+.zhw b{color:var(--plum)}
+.zbtn{appearance:none;align-self:flex-start;border:2.5px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font-weight:900;font-size:15.5px;padding:6px 16px;cursor:pointer}
+.zone.done .zbtn{background:var(--green);border-color:var(--green);color:#fff}
+.foot{border-top:1.5px solid var(--line);padding:16px 0 30px;color:var(--mute);font-size:14.5px}
+.foot p{margin-bottom:4px;max-width:44em}
+.sec{font-size:21px;font-weight:900;letter-spacing:-.03em;margin:24px 0 10px;scroll-margin-top:90px}
+.btn.tel{border-style:dashed}
+.scan{margin-top:22px}
+.fix{margin-top:10px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-weight:700}
+.fix a{color:inherit;font-weight:900}
+.inbar{background:#1F2A44;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14.5px;line-height:1.5}
+.inbar b{background:#fff;color:#1F2A44;border-radius:8px;padding:1px 8px;margin-right:6px}
+.qs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0;font-size:12.5px}
+.qs span{padding:2px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);font-weight:800}
+.qs span.n{background:#fde8e8;color:#b42318;text-decoration:line-through}
+.qs b{margin-left:4px;font-size:14px}.qs i{font-style:normal;margin-left:auto;font-weight:800;color:var(--mute)}
+.memo{font-size:13.5px;color:#b42318;font-weight:700;margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="eyebrow"><svg width="30" height="20" viewBox="0 0 42 28" aria-hidden="true"><path d="M8 0h8L8 28H0z" fill="#0E6538"/><path d="M21 0h8l-8 28h-8z" fill="#9C1B85"/><path d="M34 0h8l-8 28h-8z" fill="#00559C"/></svg><span>중랑구청</span><img class="slogan" alt="나의 자랑 우리 중랑" src="data:image/png;base64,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"></div>
+<h1>중랑 <em>AI랑</em></h1>
+<p>AI, 아는 만큼 돈이 되고 아는 만큼 힘이 됩니다. 찾아다니는 일은 중랑구가 했습니다.</p>
+<div class="tools"><button class="tool" type="button" id="bigbtn" aria-pressed="false">글자 크게</button><button class="tool" type="button" id="sharebtn">가족에게 보내기</button></div>
+</div></header>
+
+<nav class="tabs" aria-label="내용 고르기"><div class="wrap" role="tablist">
+<a class="tabbtn" role="tab" id="tab-money" data-tab="money" href="#money" aria-controls="money" aria-selected="true">알아두면 돈이 되는 AI<small>놓치면 아까운 AI 사업</small></a>
+<a class="tabbtn" role="tab" id="tab-power" data-tab="power" href="#power" aria-controls="power" aria-selected="false">알아두면 힘이 되는 AI<small>이럴 땐 이렇게 말하세요</small></a>
+</div></nav>
+
+<main>
+<section class="panel" id="money" role="tabpanel" aria-labelledby="tab-money"><div class="wrap">
+<p class="lead">지금 신청할 수 있는 것 <em id="nowcount">0</em>건</p>
+<div class="pick" role="group" aria-label="나에게 맞는 사업 고르기" id="whopick"></div>
+<div class="pick small" role="group" aria-label="기관으로 고르기" id="orgpick"></div>
+<div id="spot"></div>
+<h2 class="sec" id="h-now">지금 챙길 것</h2>
+<div class="grid" id="g-now"></div>
+<h2 class="sec" id="h-soon">곧 열리는 것</h2>
+<div class="grid" id="g-soon"></div>
+<p class="empty" id="bizempty" hidden>여기에 맞는 사업은 아직 올라오지 않았습니다.</p>
+<details class="autobox" id="h-more">
+<summary>더 찾아본 사업 (확인 중) <b id="c-more">0</b>건</summary>
+<p>있는 것은 확인했지만 신청 기간이나 방법을 아직 다 채우지 못한 사업입니다. 확인되는 대로 위로 올립니다.</p>
+<div class="grid" id="g-more"></div>
+</details>
+<details class="scan"><summary>마지막으로 훑어본 날 <b>2026. 12. 30.</b></summary>
+<ul>
+<li><b>국가</b><span>정부24 혜택 목록 전체, 고용24, 중소벤처기업부·소상공인시장진흥공단 공고</span></li>
+<li><b>서울시</b><span>내 손안에 서울, 서울시 누리집 새소식, 청년몽땅정보통, 서울시 일자리포털</span></li>
+<li><b>중랑구</b><span>중랑구청 누리집과 보도자료, 담당 부서 확인</span></li>
+</ul></details>
+</div></section>
+
+<section class="panel" id="power" role="tabpanel" aria-labelledby="tab-power" hidden><div class="wrap">
+<section class="start" aria-label="처음 쓰는 분께">
+<h2>AI가 처음이세요?</h2>
+<p>앱을 깔지 않아도 됩니다. 전화 한 통, 문자 한 줄로 물어볼 수 있습니다.</p>
+<div class="ways">
+<a class="way" href="tel:15321000"><small>정부 「모두의 AI」 전화·문자</small><strong>1532-1000</strong><span>아래 한마디를 그대로 말해 보세요</span></a>
+<a class="way" href="tel:18000096"><small>옆에서 배우고 싶다면 디지털배움터</small><strong>1800-0096</strong><span>가까운 곳에서 무료로 배웁니다</span></a>
+</div>
+</section>
+
+<div class="subnav" role="tablist" aria-label="힘이 되는 AI 안에서 고르기">
+<button class="subbtn" role="tab" type="button" data-sub="say" aria-selected="true">이럴 땐 이렇게</button>
+<button class="subbtn" role="tab" type="button" data-sub="keep" aria-selected="false">지키는 법</button>
+<button class="subbtn" role="tab" type="button" data-sub="class" aria-selected="false">다섯 교시</button>
+</div>
+
+<div id="sub-say">
+<div class="today" id="today"></div>
+<input class="search" id="saysearch" type="search" placeholder="무슨 일이세요? 예) 문자, 병원, 가게" aria-label="장면 찾기">
+<div class="pick" role="group" aria-label="분야로 고르기" id="catpick"></div>
+<div class="grid" id="saygrid"></div>
+<p class="empty" id="sayempty" hidden>찾는 장면이 없습니다. 다른 낱말로 찾아보세요.</p>
+<p class="src">한마디는 따라 하기 쉽게 만든 예시입니다. AI의 답은 틀릴 수 있으니 날짜와 금액, 건강과 돈에 관한 일은 꼭 다시 확인하세요.</p>
+</div>
+
+<div id="sub-keep" hidden>
+<section class="quiz" aria-label="30초 두부 퀴즈"><div id="quiz" aria-live="polite"></div></section>
+<article class="block">
+<h2>주민 AI 사용수칙, 두부</h2>
+<p>두(DO)는 하고, 부(不)는 안 합니다. 두부 한 모만 기억하세요.</p>
+<div class="dubu">
+<div class="do"><h3>하세요<small>두(DO)</small></h3><ol>
+<li>내 대화가 AI 학습에 쓰이는지 확인하기</li>
+<li>메일·일정·사진 연결은 꼭 필요한 것만</li>
+<li>처음에는 작은 일부터 맡기기</li>
+<li>‘허용’·‘동의’는 끝까지 읽고 누르기</li>
+<li>AI가 해 놓은 일은 내 눈으로 확인하기</li></ol></div>
+<div class="dont"><h3>하지 마세요<small>부(不)</small></h3><ol>
+<li>주민등록번호·계좌번호 알려 주지 않기</li>
+<li>비밀번호·인증번호 알려 주지 않기</li>
+<li>가족·남의 전화번호와 사진 함부로 올리지 않기</li>
+<li>연락처·사진을 다 보겠다면 거절하기</li>
+<li>돈·건강·계약은 AI 답만 믿지 않기</li></ol></div>
+</div>
+<p class="flow"><b>이상하면?</b>멈추기 → 연결 끊기 → 비밀번호 바꾸기</p>
+</article>
+<article class="block">
+<h2>가족 목소리를 흉내 낸 전화, 이렇게 확인하세요</h2>
+<p>AI로 가족의 얼굴과 목소리를 흉내 낼 수 있습니다. 목소리가 똑같아도 먼저 확인합니다.</p>
+<ol class="steps">
+<li><strong>끊기</strong><span>급하다고 해도 일단 끊습니다</span></li>
+<li><strong>다시 걸기</strong><span>저장해 둔 본인 번호로 겁니다</span></li>
+<li><strong>신고하기</strong><span>끊지 못하게 하면 옆 사람에게 부탁하거나 문자로 112에 알립니다</span></li>
+</ol>
+<p class="call">피해가 생겼으면 경찰 <b>112</b>, 의심되어 상담하려면 <b>1394</b>, 돈을 보냈다면 보낸 은행이나 금융감독원 <b>1332</b>에 지급정지를 요청합니다.</p>
+<p class="src">근거 <a href="https://m.korea.kr/news/policyNewsView.do?newsId=148935990" target="_blank" rel="noopener">경찰청 발표 (2024. 11. 7.)</a> · 확인한 날 2026. 12. 29.</p>
+</article>
+</div>
+
+<div id="sub-class" hidden>
+<p class="lead">한 번에 한 교시, <em>다섯 교시</em>면 끝납니다.</p>
+<div class="mapbar" aria-live="polite"><span id="mapcount">0 / 5교시</span><span class="track"><i id="mapfill" style="width:0"></i></span></div>
+<div class="map" id="map"></div>
+</div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>사업 내용은 카드에 적힌 날에 확인한 것입니다. 신청하기 전에 담당 기관의 안내를 다시 확인하세요.</p>
+<p>사업 문의는 카드마다 적힌 담당 기관으로 해 주세요.</p>
+<p class="fix">내용이 틀렸거나 빠진 사업이 있으면 알려 주세요. <a href="tel:0220940114">중랑구청 02-2094-0114</a> (중랑AI혁신팀)</p>
+</div></footer>
+
+<script>
+// 사업 목록. 자료는 한 곳(saeop.json)에서 만들어 넣습니다. grp: now 지금 챙길 것, soon 곧 열리는 것, more 더 찾아본 사업, drop 내린 사업
+const MODE='pub';
+const BIZ=[{"org":"서울시","name":"청년 AI 성장권","gist":"서울 청년 50만 명에게 AI 이용권을 1년간 지원합니다","who":["청년"],"trust":"ok","rows":[["대상","서울에 사는 만 19~29세 청년 (1998~2008년생)"],["혜택","AI 유료 기능 12개월 무료 이용, 온라인 교육"],["기간","2027. 1. 4.(월) 10:00 ~ 1. 29.(금) 17:00"],["방법","청년몽땅정보통 누리집에서 신청"],["문의","다산콜센터 02-120"]],"note":"신청 시작일이 1. 18.에서 1. 4.로 앞당겨졌습니다. 신청자가 50만 명을 넘으면 사회배려청년을 먼저 뽑고, 나머지는 선착순입니다.","src":["서울시 내 손안에 서울 (2026. 12. 28.)","https://mediahub.seoul.go.kr/archives/2020477"],"checked":"2026. 12. 29.","links":[["신청하러 가기","https://youth.seoul.go.kr/index.do","main"],["서울시 안내 보기","https://mediahub.seoul.go.kr/archives/2020477","sub"]],"tel":["다산콜센터","02-120"],"grp":"soon","open":"2027-01-04T10:00:00+09:00","close":"2027-01-29T17:00:00+09:00"},{"org":"국가","name":"모두의 AI","gist":"나라가 지원하는 국민 AI 서비스 세 가지","who":["누구나"],"trust":"ok","rows":[["대상","국민 누구나"],["방법","전화·문자 1532-1000, 전화 100번, 메신저, TV, 앱과 웹"],["안내","공식 누리집에서 세 서비스의 시작 방법을 한곳에 안내"]],"note":"이용 방법은 공식 누리집에서 확인했습니다. 이용 요금과 시작일은 공식 누리집에 적혀 있지 않아 싣지 않았습니다.","src":["모두의 AI 공식 누리집","https://ai4all.go.kr/page/service/all"],"checked":"2026. 12. 29.","links":[["공식 안내 보기","https://ai4all.go.kr/page/service/all","main"]],"tel":["모두의 AI","1532-1000"],"grp":"now","since":"2026-12-15"},{"org":"국가","name":"AI디지털배움터 무료 교육","gist":"스마트폰 기초부터 생성형 AI까지 무료로 배웁니다","who":["누구나","어르신","소상공인"],"trust":"chk","rows":[["대상","서울 시민 누구나"],["방법","디지털배움터 누리집이나 전화로 신청"],["문의","1800-0096"]],"note":"전화번호는 서울시 안내에서 확인했습니다. 2027년 과정과 일정은 아직 확인하지 못했습니다.","src":["서울시 디지털배움터 안내 (2026. 3. 11. 수정)","https://news.seoul.go.kr/gov/archives/570523"],"checked":"2026. 12. 29.","links":[],"tel":["디지털배움터","1800-0096"],"grp":"now","always":true},{"org":"국가","name":"2027년 소상공인 지원사업 (AI·디지털 분야)","gist":"세부 공고가 차례로 나옵니다. 확인되는 대로 올립니다","who":["소상공인"],"trust":"chk","rows":[["대상","소상공인"],["새로 생기는 것","청년 AI·디지털 전환 상담사가 가게로 찾아가 온라인 입점과 가게 정보 등록을 돕는 사업, 실습 중심 AI 활용 교육"],["일정","세부 공고는 2026. 12. 30.부터 차례로 나옴"],["확인할 곳","중소벤처기업부, 소상공인시장진흥공단, 소상공인24 누리집"],["문의","중소기업 통합콜센터 1357"]],"note":"중소벤처기업부 발표를 전한 보도를 옮긴 것입니다. 사업별 대상과 금액은 세부 공고가 나오면 올리겠습니다.","src":["중소벤처기업부 통합 공고 보도 (2026. 12. 28.~29.)","https://view.asiae.co.kr/article/2026122808272079092"],"checked":"2026. 12. 30.","links":[],"tel":["중소기업 통합콜센터","1357"],"grp":"soon","pending":true},{"org":"국가","name":"스마트상점 기술보급사업","gist":"가게에 스마트기술을 들일 때 비용을 지원합니다","who":["소상공인"],"trust":"chk","rows":[["대상","정상 영업 중인 소상공인"],["지원","키오스크, 조리·서빙 로봇, 매출분석 AI 같은 스마트기술 도입 비용"],["방법","스마트상점 누리집에서 온라인 신청"],["문의","소상공인시장진흥공단 스마트상점팀 1600-6185"]],"note":"2026년에는 3월에 모집했습니다. 지금은 진행 중인 공고가 없고, 2027년 일정과 지원 한도는 공고가 나오면 올리겠습니다.","src":["소상공인시장진흥공단 사업 안내","https://www.semas.or.kr/web/SUP01/SUP0113/SUP011311.kmdc"],"checked":"2026. 12. 29.","links":[["스마트상점 누리집","https://www.sbiz.or.kr/smst/index.do","sub"]],"tel":["스마트상점 문의","1600-6185"],"grp":"soon","pending":true},{"org":"서울시","name":"중장년 소상공인 디지털 전환 지원","gist":"교육과 상담, 실행 비용까지 지원합니다","who":["소상공인"],"trust":"chk","rows":[["대상","가게가 서울에 있는 만 40세 이상 소상공인"],["지원","디지털 전환 교육, 전문가 상담, 실행 비용"],["방법","서울시 소상공인 종합지원 누리집에서 온라인 신청"],["문의","서울신용보증재단 1577-6119, 다산콜센터 120"]],"note":"대상과 문의처는 2025년 공고에서 확인했습니다. 2027년 모집 일정과 지원 금액은 아직 확인하지 못했습니다.","src":["기업마당 공고 (2025년 상반기)","https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000105192"],"checked":"2026. 12. 29.","links":[],"tel":["문의","1577-6119"],"grp":"more","pending":true},{"org":"서울시","name":"AI 빅데이터 기반 소상공인 매출증대 프로젝트","gist":"청년팀이 석 달쯤 우리 가게를 분석해 매출을 올릴 방법을 함께 찾습니다","who":["소상공인","청년"],"trust":"chk","rows":[["대상","서울에서 정상 영업 중인 소상공인 가게, 만 19~39세 청년팀"],["주관","서울시, 서울AI재단, 서울신용보증재단"],["방법","서울AI재단 누리집에서 온라인 신청"]],"note":"2026년 모집은 끝났습니다. 2027년에도 하는지는 아직 확인하지 못했습니다.","src":["서울시 모집 안내 (2026년)","https://news.seoul.go.kr/gov/archives/578799"],"checked":"2026. 12. 29.","links":[],"grp":"more","pending":true},{"org":"중랑구","name":"AI 돌봄로봇 「랑랑이」","gist":"말벗이 되어 주고, 24시간 안전을 살피는 돌봄로봇입니다","who":["어르신"],"trust":"chk","rows":[["내용","식사, 운동 같은 일상 대화로 마음과 생활 변화를 살피고 건강·생활 관리를 도움"],["위급할 때","움직임이 오래 없거나 위험한 말이 들리면 24시간 관제센터가 확인하고 현장 매니저가 출동"],["어디서","「함께돌봄 우리중랑」 특화사업, 중랑 안심 중간집에도 배치"]],"note":"누가 어떻게 신청하는지와 문의처는 담당 부서에 확인한 뒤 올리겠습니다.","src":["중랑구 발표를 전한 보도 (2026. 9.)","https://www.sijung.co.kr/news/articleView.html?idxno=436050"],"checked":"2026. 12. 29.","links":[],"grp":"more","since":"2026-08-31"},{"org":"중랑구","name":"AI 실시간 번역 누리집","gist":"구청 누리집을 다섯 나라 말로 바로 볼 수 있습니다","who":["누구나"],"trust":"chk","rows":[["대상","외국인 주민과 다문화 가정, 방문객"],["말","영어, 중국어, 일본어, 베트남어, 몽골어"],["어디서","중랑구청, 열린구청장실, 보건소, 중랑 동행 사랑넷 누리집"],["방법","누리집 화면 오른쪽 위 언어 선택 칸을 누름"]],"note":"이웃에 한국어가 서툰 분이 있다면 알려 주세요.","src":["중랑구 발표를 전한 보도 (2026. 4. 13.)","https://go.seoul.co.kr/news/newsView.php?id=20260413500187"],"checked":"2026. 12. 29.","links":[["중랑구청 누리집","https://www.jungnang.go.kr","sub"]],"grp":"now","since":"2025-11-01"},{"org":"중랑구","name":"AI 중랑체력장","gist":"준비하고 있습니다. 일정이 정해지면 여기에 올립니다","who":["누구나"],"rows":[],"links":[],"grp":"soon","soon":true},{"org":"중랑구","name":"주민 AX 교육","gist":"준비하고 있습니다. 일정이 정해지면 여기에 올립니다","who":["누구나"],"rows":[],"links":[],"grp":"soon","soon":true},{"org":"서울시","name":"청년취업사관학교 새싹 (AI 과정)","gist":"AI와 디지털 실무를 무료로 배우고 일자리로 이어 줍니다","who":["청년"],"trust":"ok","rows":[["대상","만 15세 이상 서울시민 등 (과정마다 요건이 다름)"],["내용","AI 활용 데이터 분석, 서비스 기획, 콘텐츠 디자인 같은 과정 (과정마다 300~400시간대)"],["곳","중랑, 구로, 성북, 양천, 용산 등 캠퍼스"],["방법","새싹 누리집에서 과정을 골라 신청"]],"note":"과정마다 모집 기간이 다릅니다. 지금 모집하는 과정은 새싹 누리집에서 확인하세요.","src":["청년취업사관학교 새싹 누리집","https://sesac.seoul.kr"],"checked":"2026. 12. 29.","links":[["새싹 누리집","https://sesac.seoul.kr","main"]],"grp":"now","rolling":true},{"org":"국가","name":"K-디지털 트레이닝 (국민내일배움카드)","gist":"AI 같은 첨단 분야 직업훈련을 나라 돈으로 받습니다","who":["누구나","청년"],"trust":"ok","rows":[["대상","AI, 클라우드 등 첨단·디지털 분야 취업·창업을 바라는 분"],["지원","수강료의 90% 이상 지원 (자기부담금 최대 60만 원), 일부 과정은 전액 지원"],["더 받는 것","훈련장려금 월 최대 20만 원, 일부 과정은 특별훈련수당 월 10만~60만 원"],["문의","가까운 고용센터 (대표번호 1350)"]],"note":"전액 지원 여부와 참여 자격은 과정과 개인 조건에 따라 다릅니다. 고용센터에 확인하세요.","src":["고용24 제도 안내","https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000423&systClId=SC00000197"],"checked":"2026. 12. 29.","links":[["고용24 안내 보기","https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000423&systClId=SC00000197","main"]],"tel":["고용센터","1350"],"grp":"now","rolling":true},{"org":"국가","name":"K-디지털 기초역량훈련 (AI 입문 과정)","gist":"비전공자도 온라인으로 AI를 맛보는 짧은 과정입니다","who":["누구나"],"trust":"chk","rows":[["대상","국민내일배움카드를 발급받은 분"],["내용","30~40시간 안팎의 단기 과정, 100% 온라인"],["지원","훈련비의 90% 지원 (최대 50만 원), 본인 부담 5만 원 안팎"]],"note":"2026년 3월 발표 내용입니다. 2027년 과정은 고용24에서 확인하세요.","src":["고용노동부 보도자료 (2026. 3. 16.)","https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19071"],"checked":"2026. 12. 29.","links":[],"grp":"more","rolling":true},{"org":"중랑구","name":"AI 어르신 안심톡","gist":"AI가 일주일에 두 번 전화해 어르신 안부를 살핍니다","who":["어르신"],"trust":"chk","rows":[["대상","고독사 위험 가구와 혼자 사는 어르신 160명"],["내용","AI가 주 2회 전화해 건강과 생활 불편을 묻고, 구정 소식과 복지 정보도 알려 줌"],["위급할 때","통화에서 위기 징후가 보이면 담당 공무원에게 바로 전달"]],"note":"2026년 3월부터 운영 중입니다. 새로 신청하는 방법과 문의처는 담당 부서에 확인한 뒤 올리겠습니다.","src":["중랑구 발표를 전한 보도 (2026. 5. 26.)","https://go.seoul.co.kr/news/newsView.php?id=20260526500251"],"checked":"2026. 12. 29.","links":[],"grp":"more","since":"2026-03-01"},{"org":"서울시","name":"2027년 서울 매력일자리 (공공형)","gist":"일 경험을 쌓으면서 AI 직무교육을 받습니다","who":["누구나","청년"],"trust":"ok","rows":[["대상","만 18세 이상 서울시민 가운데 취업을 바라는 미취업자"],["규모","공공형 1,520명 (민간형 2,280명은 3~4월부터 차례로 모집)"],["기간","2027. 1. 4.(월) ~ 1. 8.(금)"],["급여","시급 12,757원 (전일제 기준 월 세전 약 267만 원), 근무는 사업별 9~12개월"],["내용","경영기획, 행정사무, 돌봄, AI 활용 등 분야에서 일하며 참여자 모두 AI 직무교육"],["방법","서울시 일자리포털(job.seoul.go.kr)의 매력일자리 공공형 모집에서 사업을 골라 신청"],["문의","서울시 일자리정책과 매력일자리팀 02-2133-5467"]],"note":"접수는 닷새뿐입니다. 사업마다 자격과 근무 조건이 다르니 일자리포털 공고에서 확인하세요. 참여는 최대 2회까지입니다.","src":["서울시 누리집 일자리 소식 (2026. 12. 28.)","https://news.seoul.go.kr/economy/archives/575685"],"checked":"2026. 12. 30.","links":[["신청하러 가기","https://job.seoul.go.kr","main"],["서울시 안내 보기","https://news.seoul.go.kr/economy/archives/575685","sub"]],"tel":["서울시 일자리정책과","02-2133-5467"],"grp":"soon","open":"2027-01-04T00:00:00+09:00","close":"2027-01-08T23:59:59+09:00"},{"org":"서울시","name":"서울디지털동행플라자","gist":"어르신이 디지털과 AI를 배우고 체험하는 곳입니다","who":["어르신"],"trust":"chk","rows":[["대상","어르신"],["내용","스마트폰, 키오스크, AI 활용 교육과 일대일 상담, 체험"],["곳","은평, 영등포, 강동, 도봉 등"]],"note":"교육 일정과 이용 방법은 센터마다 다릅니다. 주소와 운영 시간을 확인한 뒤 올리겠습니다.","src":["서울시 내 손안에 서울","https://mediahub.seoul.go.kr/archives/2016890"],"checked":"2026. 12. 29.","links":[],"grp":"more","always":true},{"org":"서울시","name":"평생교육이용권 (디지털 이용권 포함)","gist":"배우는 데 쓸 수 있는 이용권을 지원합니다","who":["누구나","어르신"],"trust":"chk","rows":[["2026년 기준","19세 이상 서울시민, 디지털 이용권은 30세 이상, 노인 이용권은 65세 이상"],["지원","이용권 35만 원 (2026년 기준)"]],"note":"2026년 2차 모집 내용입니다. 2027년 모집 일정과 금액은 아직 나오지 않았습니다.","src":["서울시 내 손안에 서울 (2026년 2차 모집 안내)","https://mediahub.seoul.go.kr/archives/2018693"],"checked":"2026. 12. 29.","links":[],"grp":"more","pending":true},{"org":"중랑구","name":"구민 정보화교육","gist":"컴퓨터와 스마트폰 활용 교육을 무료로 받습니다 (교재비는 따로)","who":["누구나"],"trust":"chk","rows":[["대상","30세이상 중랑구민, 중랑구 관내사업자 및 재직자"],["내용","신내동, 면목5동, 망우본동 구민정보화교육장에서 하는 정보화 교육. 수강료 무료(교재비 별도)"],["기간","매월 25일 이후 2~3일 접수 기간"],["방법","온라인 신청"],["문의","구민정보화교육 콜센터 02-2094-0579"]],"note":"정부24에 등록된 내용을 옮긴 것입니다. 신청 전에 담당 기관에 대상과 기간을 확인하세요.","src":["정부24 등록 정보","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2152929&bnefType=all&svcId=306000000222"],"checked":"2026. 12. 29. 21:55","links":[["정부24에서 자세히 보기","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2152929&bnefType=all&svcId=306000000222","sub"]],"tel":["구민정보화교육 콜센터","02-2094-0579"],"grp":"now","label":"매달 접수"},{"org":"서울시","name":"미래 청년 일자리","gist":"AI·온라인콘텐츠, 제로웨이스트, 소셜벤처 3개 분야 일자리 500명 매칭","who":["청년"],"trust":"chk","rows":[["대상","만19세 ~ 39세 서울 거주 미취업 청년 - 의무복무 제대군인은 복무기간에 따라 최대 42세까지 신청 가능"],["내용","AI·온라인콘텐츠, 제로웨이스트, 소셜벤처 3개 분야 일자리 매칭 주 5일 8시간 근무, 최대 6개월간 월 246만원(서울시 생활임금) 급여 지원 기초&역략강화 교육 지원"],["기간","5월(추가모집 진행 시 7월 말~8월 중)"],["방법","온라인 신청"],["문의","서울시 청년정책담당관 02-2133-4307"]],"note":"정부24에 등록된 내용을 옮긴 것입니다. 신청 전에 담당 기관에 대상과 기간을 확인하세요.","src":["정부24 등록 정보","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147904&bnefType=all&svcId=611000019622"],"checked":"2026. 12. 29. 21:55","links":[["정부24에서 자세히 보기","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147904&bnefType=all&svcId=611000019622","sub"]],"tel":["서울시 청년정책담당관","02-2133-4307"],"grp":"more","label":"5월 모집 (2026년 기준)","lk":"wait"},{"org":"국가","name":"소상공인 온·오프라인 교육","gist":"경영 개선, 업종 기술, AI 활용 교육을 받습니다","who":["소상공인"],"trust":"chk","rows":[["대상","소상공인 예비창업자"],["내용","(경영개선교육) 소상공인의 지속성장 및 경영개선, 예비창업자의 성공창업을 위해 수요자 중심 맞춤형 교육 지원 (업종전문기술교육) 업종별 고급기술 교육을 통한 전문 지식 및 최신 기술 습득 등으로 창업 역량 확충 및 경영 여건 개선 촉진 (AI 상생협업교육) 민간기업의 …"],["기간","상시신청"],["방법","온라인 신청, 방문신청"],["문의","소상공인시장진흥공단 042-363-7733"]],"note":"정부24에 등록된 내용을 옮긴 것입니다. 신청 전에 담당 기관에 대상과 기간을 확인하세요.","src":["정부24 등록 정보","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2132417&bnefType=all&svcId=B55307700027"],"checked":"2026. 12. 29. 21:55","links":[["정부24에서 자세히 보기","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2132417&bnefType=all&svcId=B55307700027","sub"]],"tel":["소상공인시장진흥공단","042-363-7733"],"grp":"now","label":"늘 신청"},{"org":"국가","name":"스타트업 AI 기술인력 양성","gist":"청년에게 AI 실무 교육을 무료로 하고 취업·창업을 잇습니다","who":["청년"],"trust":"chk","rows":[["대상","만 39세 이하의 청년(기본과정은 학력, 전공 무관) (교육 기간 및 수료 이후 즉시 취업이 불가능한 재학생 및 휴학생, 직장인 등 지원 불가)"],["내용","○ 교육비: 무료 ○ 교육 인프라: 전용 교육장 및 장비(오프라인 교육생에 한함) ○ 인공지능 특화교육 및 프로젝트 - 인공지능 관련 대학 학과의 전공과정을 이수할 수 있는 특화 커리큘럼(기본과정, 심화과정) - 산업특화 연계 프로젝트를 통한 실무 경험 제공 ○ …"],["기간","매년 1월 중 K-Startup 홈페이지를 통해 모집공고 게시"],["방법","온라인 신청"],["문의","청년창업사관학교 02-2130-1464"]],"note":"정부24에 등록된 내용을 옮긴 것입니다. 신청 전에 담당 기관에 대상과 기간을 확인하세요.","src":["정부24 등록 정보","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002064&bnefType=all&svcId=B55400900022"],"checked":"2026. 12. 29. 21:55","links":[["정부24에서 자세히 보기","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002064&bnefType=all&svcId=B55400900022","sub"]],"tel":["청년창업사관학교","02-2130-1464"],"grp":"soon","label":"1월 공고 예정","lk":"wait"},{"org":"국가","name":"장애인 집합 정보화교육","gist":"장애인 대상 모바일 활용교육 및 ICT신기술 시범교육 등 수준별·맞춤형 정보화 교육","who":["누구나"],"trust":"chk","rows":[["대상","- 장애인복지법 시행령 제2조제1항에 해당하는 장애를 가진 장애인 - 그 밖에 국가의 부담으로 정보격차해소교육을 할 필요가 있다고 대통령령으로 정하는 사람"],["내용","복지관 등 민간 교육기관을 선정하여 모바일 활용교육 및 ICT신기술 시범교육 등 수준별·맞춤형 정보화 교육"],["기간","4월~12월(교육기관 상황에 따라 변동될 수 있음)"],["방법","온라인 신청"],["문의","한국지능정보사회진흥원 1588-2670"]],"note":"정부24에 등록된 내용을 옮긴 것입니다. 신청 전에 담당 기관에 대상과 기간을 확인하세요.","src":["정부24 등록 정보","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999049&bnefType=all&svcId=WII000001180"],"checked":"2026. 12. 29. 21:55","links":[["정부24에서 자세히 보기","https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999049&bnefType=all&svcId=WII000001180","sub"]],"tel":["한국지능정보사회진흥원","1588-2670"],"grp":"more","label":"4~12월 (2026년 기준)","lk":"wait"}];
+const DAY=86400000,QN=['대상','혜택','기간','방법','출처'];
+function status(b,now){
+ if(b.label)return{k:b.lk||'open',label:b.label};
+ if(b.soon)return{k:'sample',label:'준비 중'};
+ if(b.tbc)return{k:'wait',label:'일정 확인 중'};
+ if(b.rolling)return{k:'open',label:'수시 모집'};
+ if(b.pending)return{k:'wait',label:'공고 예정'};
+ if(b.always)return{k:'open',label:'늘 신청'};
+ if(b.since)return{k:'open',label:'이용 중'};
+ if(b.open){const o=new Date(b.open),c=new Date(b.close);
+  if(now<o){const d=Math.ceil((o-now)/DAY);return{k:'wait',label:'접수 예정',dday:'접수 시작까지 '+d+'일',n:d,unit:'일 뒤 접수 시작',left:o-now}}
+  if(now<=c){const d=Math.floor((c-now)/DAY);return{k:'open',label:'신청 중',live:true,dday:d===0?'오늘 마감':'마감까지 '+d+'일',n:d,unit:d===0?'오늘 마감':'일 남음',left:c-now}}
+  return{k:'closed',label:'마감',over:true}}
+ return{k:'wait',label:'확인 중'};
+}
+// 접수가 시작되면 '지금 챙길 것'으로 올라가고, 마감 날짜가 지나면 주민용 화면에서 내려갑니다
+function groupOf(b,s){return s.over?'over':(b.grp==='soon'&&s.live)?'now':b.grp}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function press(group,btn){group.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===btn?'true':'false'))}
+
+const WHOS=['all','청년','어르신','소상공인'],ORGS=['all','국가','서울시','중랑구'];
+let ORG='all',WHO='all';
+const whoFit=(b,w)=>w==='all'||b.who.includes(w)||b.who.includes('누구나');
+function fits(b){return(ORG==='all'||b.org===ORG)&&whoFit(b,WHO)}
+function srcLine(b){return b.src?`<p class="src">출처 ${b.src[1]?`<a href="${b.src[1]}" target="_blank" rel="noopener">${esc(b.src[0])}</a>`:esc(b.src[0])} · 확인한 날 ${esc(b.checked)}</p>`:''}
+function acts(b,spot){
+ const a=b.links.map((l,i)=>`<a class="btn ${spot?(i?'ghost':''):l[2]}" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`);
+ if(b.tel)a.push(`<a class="btn ${spot?'ghost':'tel'}" href="tel:${b.tel[1].replace(/[^0-9]/g,'')}">전화 문의 ${esc(b.tel[1])}</a>`);
+ return a.length?`<div class="acts">${a.join('')}</div>`:'';
+}
+function inner(b){
+ return MODE==='in'?`<div class="qs">${QN.map((q,i)=>`<span class="${b.q[i]?'y':'n'}">${q}</span>`).join('')}<b>${b.q.reduce((x,y)=>x+y,0)}점</b><i>${b.pub?'주민용 공개':'내부만'}</i></div>${b.why?`<p class="memo">내린 까닭: ${esc(b.why)}</p>`:''}${b.memo?`<p class="memo">할 일: ${esc(b.memo)}</p>`:''}`:'';
+}
+function card(b,s){
+ const more=b.rows.length||b.note?`<details class="more"><summary>대상·기간·방법 보기</summary>
+${b.rows.length?`<dl class="rows">${b.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}
+${b.note?`<p class="note">${esc(b.note)}</p>`:''}${srcLine(b)}</details>`:'';
+ return `<article class="biz">
+<div class="bizhead"><span class="badge b-org">${esc(b.org)}</span><span class="badge b-${s.k}">${s.label}</span>${b.trust?`<span class="badge b-${b.trust}">${b.trust==='ok'?'공고 확인':'확인 중'}</span>`:''}${s.dday?`<span class="dday">${s.dday}</span>`:''}</div>
+<h3>${esc(b.name)}</h3><p class="gist">${esc(b.gist)}</p>
+${b.who.length?`<div class="who">${b.who.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+${inner(b)}${more}${acts(b)}
+</article>`;
+}
+function all(){const now=new Date();return BIZ.map(b=>{const s=status(b,now);return{b,s,g:groupOf(b,s)}})}
+function drawPicks(){
+ const front=all().filter(x=>x.g==='now'||x.g==='soon');
+ document.getElementById('whopick').innerHTML=WHOS.map(w=>`<button class="pill" type="button" data-who="${w}" aria-pressed="${w===WHO}">${w==='all'?'모두':w}<b>${front.filter(x=>whoFit(x.b,w)).length}</b></button>`).join('');
+ document.getElementById('orgpick').innerHTML=ORGS.map(o=>`<button class="pill" type="button" data-org="${o}" aria-pressed="${o===ORG}">${o==='all'?'기관 전체':o}<b>${front.filter(x=>o==='all'||x.b.org===o).length}</b></button>`).join('');
+}
+function draw(){
+ const every=all(),list=every.filter(x=>fits(x.b));
+ const by=g=>list.filter(x=>x.g===g).sort((x,y)=>(x.s.left||9e15)-(y.s.left||9e15));
+ const now=by('now'),soon=by('soon'),more=by('more'),rest=list.filter(x=>x.g==='drop'||x.g==='over');
+ document.getElementById('nowcount').textContent=every.filter(x=>x.g==='now').length;
+ const top=now.concat(soon).filter(x=>x.s.n!==undefined).sort((x,y)=>x.s.left-y.s.left)[0];
+ document.getElementById('spot').innerHTML=top?`<section class="spot" aria-label="가장 가까운 일정">
+<p class="k">${esc(top.b.org)} · ${top.s.label}</p><p class="d">${top.s.n===0?'오늘':top.s.n}<small>${top.s.unit}</small></p>
+<h2>${esc(top.b.name)}</h2><p>${esc(top.b.gist)}</p>${acts(top.b,true)}
+<details class="more"><summary>대상·기간·방법 보기</summary><dl class="rows">${top.b.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${top.b.note?`<p class="note">${esc(top.b.note)}</p>`:''}${srcLine(top.b)}</details></section>`:'';
+ const put=(id,arr)=>{document.getElementById('g-'+id).innerHTML=arr.filter(x=>x!==top).map(x=>card(x.b,x.s)).join('');
+  const n=arr.filter(x=>x!==top).length;document.getElementById('h-'+id).hidden=n===0;const c=document.getElementById('c-'+id);if(c)c.textContent=arr.length};
+ put('now',now);put('soon',soon);put('more',more);
+ if(MODE==='in'){put('rest',rest);
+  const pub=every.filter(x=>x.b.pub&&x.g!=='over').length,sc=[5,4,3,2,1,0].map(n=>[n,every.filter(x=>x.b.q.reduce((a,b)=>a+b,0)===n).length]).filter(x=>x[1]);
+  document.getElementById('inbar').innerHTML=`<b>내부용</b> 전체 ${every.length}건 · 주민용에 나가는 것 ${pub}건 · 점수별 ${sc.map(x=>x[0]+'점 '+x[1]+'건').join(', ')}`}
+ document.getElementById('bizempty').hidden=now.length+soon.length>0;
+}
+document.getElementById('whopick').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;WHO=b.dataset.who;press(b.parentElement,b);draw()});
+document.getElementById('orgpick').addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(!b)return;ORG=b.dataset.org;press(b.parentElement,b);draw()});
+
+// 힘이 되는 AI: 이럴 땐 이렇게. 장면마다 AI에게 그대로 말하면 되는 한마디
+const SAY=[{"c": "write","s": "교환·수리 요청","t": "할 말은 내가 하고, 글은 AI가 다듬습니다","q": "화난 말은 빼고, 언제·무슨 일·바라는 것 순서로 정중하게 써 줘.","w": ""},{"c": "write","s": "조문·축하 문자","t": "마음은 내가 담고, 문장은 AI가 고릅니다","q": "가까운 사이는 아니야. 짧고 정중한 위로 문자를 세 가지로 써 줘.","w": ""},{"c": "prep","s": "병원 가기 전","t": "3분 진료, 할 말은 미리 정리합니다","q": "내 증상을 말할게. 의사 선생님께 말할 순서로 정리하고, 물어볼 것 세 가지도 알려 줘.","w": "진단과 약은 AI 답으로 정하지 않습니다."},{"c": "prep","s": "고객센터 상담","t": "전화 걸기 전에, 물어볼 것부터 적습니다","q": "이 일로 고객센터에 전화하려고 해. 물어볼 것을 순서대로 적어 줘.","w": ""},{"c": "read","s": "공지문·안내문","t": "긴 글 앞에서, 세 줄만 달라고 하세요","q": "이 글을 세 줄로 줄여 줘. 내가 할 일과 날짜는 꼭 넣어 줘.","w": ""},{"c": "read","s": "지원사업 공고","t": "긴 공고문, 내 얘기인지부터 묻습니다","q": "내가 대상인지 알려면 무엇을 확인해야 하는지 알려 줘.","w": "마지막 확인은 담당 부서에 전화로 합니다."},{"c": "safe","s": "수상한 문자","t": "누르기 전에, 먼저 물어보세요","q": "이런 문자를 받았어. 왜 의심스러운지 알려 줘.","w": "링크는 누르지 않습니다. AI 답만 믿지 말고 118에 확인합니다."},{"c": "read","s": "가전 오류","t": "두꺼운 설명서, 필요한 것만 묻습니다","q": "세탁기에 이런 표시가 떴어. 무슨 뜻이고, 먼저 해 볼 것 세 가지는 뭐야?","w": ""},{"c": "prep","s": "동네 불편 신고","t": "불편은 내가 알고, 정리는 AI가 돕습니다","q": "어디서, 언제, 무엇이 불편한지 말할게. 신고 글로 정리해 줘.","w": ""},{"c": "write","s": "이력서","t": "경력은 내가 쌓고, 정리는 AI가 돕습니다","q": "내가 해 온 일을 말할게. 이력서에 쓸 문장으로 정리해 줘.","w": "주민등록번호와 주소는 말하지 않습니다."},{"c": "shop","s": "가게 소개","t": "맛은 사장님이, 소개 글은 AI가 돕습니다","q": "우리 가게 자랑을 말할게. 손님이 읽을 소개 글 세 줄로 써 줘.","w": "가격과 영업시간은 사장님이 직접 확인합니다."},{"c": "shop","s": "모임 공지","t": "총무의 고민, 공지문은 AI가 돕습니다","q": "날짜, 장소, 회비를 말할게. 단체방에 올릴 공지로 써 줘.","w": ""},{"c": "prep","s": "가족 여행","t": "가고 싶은 곳만 말하면, 일정표가 됩니다","q": "날짜, 인원, 가고 싶은 곳을 말할게. 무리 없는 일정표로 짜 줘.","w": "예약과 결제는 내가 확인하고 합니다."},{"c": "life","s": "저녁 반찬","t": "냉장고 속 재료로, 오늘 저녁을 묻습니다","q": "냉장고에 두부, 애호박, 달걀이 있어. 30분 안에 만들 반찬 두 가지 알려 줘.","w": ""},{"c": "read","s": "손주 질문","t": "아이가 물어볼 때, 쉬운 설명을 부탁합니다","q": "일곱 살 아이가 “무지개는 왜 생겨?” 하고 물었어. 아이 눈높이로 설명해 줘.","w": ""},{"c": "read","s": "어려운 안내문","t": "어려운 말은, 쉬운 말로 바꿔 달라고 하세요","q": "이 말을 초등학생도 알 수 있게 쉬운 말로 바꿔 줘.","w": ""},{"c": "life","s": "영어 인사","t": "외국인 이웃에게, 인사말을 건넵니다","q": "외국인 이웃에게 건넬 쉬운 인사말 세 가지를 발음과 함께 알려 줘.","w": ""},{"c": "life","s": "가계부","t": "쓴 돈을 불러 주면, 표로 정리해 줍니다","q": "오늘 쓴 돈을 불러 줄게. 항목별로 표로 정리하고 합계를 내 줘.","w": ""},{"c": "shop","s": "취임 인사·축사","t": "마이크 앞 1분, 인사말을 준비합니다","q": "모임에서 1분 동안 할 인사말을 써 줘. 어렵지 않은 말로.","w": ""},{"c": "write","s": "거절·사과","t": "말 꺼내기 어려울 때, 첫 문장을 부탁합니다","q": "부탁을 거절해야 해. 기분 상하지 않게 첫 문장을 세 가지로 써 줘.","w": ""},{"c": "life","s": "사진 보내기","t": "휴대폰이 어려울 때, 순서대로 알려 달라고 하세요","q": "휴대폰으로 사진 보내는 법을 한 단계씩 알려 줘. 내가 “다음” 하면 다음 단계를 알려 줘.","w": ""},{"c": "prep","s": "걷기 계획","t": "작심삼일은 그만, 지킬 만한 계획을 받습니다","q": "하루 30분 걷기를 한 달 동안 지킬 수 있게 계획을 짜 줘.","w": "아픈 곳이 있으면 의사와 먼저 상의합니다."},{"c": "prep","s": "영어 회화 입문","t": "배우고 싶은 게 생기면, 첫걸음을 묻습니다","q": "영어 회화를 처음 배우려고 해. 첫 주에 할 것만 알려 줘.","w": ""},{"c": "write","s": "감사 편지","t": "고맙다는 말, 글로 남기고 싶을 때","q": "고마웠던 일을 말할게. 다섯 줄 감사 편지로 써 줘.","w": ""},{"c": "shop","s": "나눔·중고 글","t": "안 쓰는 물건, 소개 글은 AI가 돕습니다","q": "안 쓰는 물건을 나누려고 해. 상태를 말할 테니 소개 글로 써 줘.","w": ""},{"c": "shop","s": "반상회 메모","t": "받아 적은 메모, 정리는 AI가 합니다","q": "받아 적은 메모를 읽어 줄게. 결정된 것과 할 일로 나눠 정리해 줘.","w": ""},{"c": "prep","s": "이사 점검표","t": "큰일을 앞두고, 빠진 게 없는지 묻습니다","q": "한 달 뒤에 이사해. 빠뜨리기 쉬운 것까지 날짜순 점검표로 만들어 줘.","w": ""},{"c": "safe","s": "답 검증","t": "AI도 틀립니다, 이렇게 되물어 보세요","q": "방금 답에서 틀릴 수 있는 부분이 어디야? 내가 어디서 다시 확인하면 돼?","w": "숫자, 날짜, 금액은 해당 기관에서 다시 확인합니다."},{"c": "safe","s": "개인정보","t": "AI에게 묻기 전에, 이것만은 가립니다","q": "이름과 번호는 빼고 물어볼게.","w": "주민등록번호, 계좌번호, 비밀번호, 인증번호는 말하지 않습니다."},{"c": "write","s": "가족에게 문자","t": "서운한 마음, 부드럽게 전하고 싶을 때","q": "서운했던 일을 말할게. 상처 주지 않게 전할 문자를 써 줘.","w": ""}];
+const CAT={write:['글·문자 쓰기','#00559C'],read:['읽고 이해하기','#0E6538'],prep:['미리 준비하기','#9C1B85'],life:['살림·생활','#1F2A44'],shop:['가게·모임','#00559C'],safe:['안전하게','#9C1B85']};
+let CATF='all',QF='',TODAY=Math.floor(Date.now()/DAY)%SAY.length;
+function sayCard(x,big){
+ const c=CAT[x.c];
+ return `<article class="${big?'':'say'}" style="--cc:${c[1]}">${big?'':`<span class="scene">${esc(x.s)}</span>`}
+<h3>${esc(x.t)}</h3>
+<p class="bubble"><small>AI에게 이렇게 말하세요</small><span class="q">${esc(x.q)}</span></p>
+<div class="sayfoot">${x.w?`<p class="warn">${esc(x.w)}</p>`:''}<button class="copy" type="button" data-copy="${esc(x.q)}">글자 복사</button></div></article>`;
+}
+function drawToday(){
+ const x=SAY[TODAY];
+ document.getElementById('today').innerHTML=`<p class="k">오늘의 한마디 · ${esc(x.s)}</p>${sayCard(x,true)}<div class="acts"><button class="pill" type="button" id="shuffle" style="background:#fff">다른 한마디 보기</button></div>`;
+}
+function drawSay(){
+ const q=QF.trim();
+ const list=SAY.filter(x=>(CATF==='all'||x.c===CATF)&&(!q||(x.s+x.t+x.q+CAT[x.c][0]).includes(q)));
+ document.getElementById('catpick').innerHTML=`<button class="pill" type="button" data-cat="all" aria-pressed="${CATF==='all'}">전체<b>${SAY.length}</b></button>`+Object.keys(CAT).map(k=>`<button class="pill" type="button" data-cat="${k}" aria-pressed="${CATF===k}">${CAT[k][0]}<b>${SAY.filter(x=>x.c===k).length}</b></button>`).join('');
+ document.getElementById('saygrid').innerHTML=list.map(x=>sayCard(x)).join('');
+ document.getElementById('sayempty').hidden=list.length>0;
+}
+document.getElementById('catpick').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CATF=b.dataset.cat;drawSay()});
+document.getElementById('saysearch').addEventListener('input',e=>{QF=e.target.value;drawSay()});
+document.getElementById('sub-say').addEventListener('click',async e=>{
+ if(e.target.id==='shuffle'){TODAY=(TODAY+1+Math.floor(Math.random()*(SAY.length-1)))%SAY.length;drawToday();return}
+ const b=e.target.closest('[data-copy]');if(!b)return;
+ let ok=false;
+ try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){
+  try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+ b.textContent=ok?'복사했어요':'길게 눌러 복사하세요';b.classList.toggle('done',ok);
+ setTimeout(()=>{b.textContent='글자 복사';b.classList.remove('done')},1800);
+});
+let SUB='say';
+document.querySelector('.subnav').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;SUB=b.dataset.sub;
+ document.querySelectorAll('.subbtn').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ for(const k of['say','keep','class'])document.getElementById('sub-'+k).hidden=k!==SUB;});
+
+// 30초 두부 퀴즈. 답과 풀이는 두부와 개인정보위 안내서, 경찰청 발표에 맞춘 것만 둡니다
+const QUIZ=[
+ {q:'AI 비서가 물어보면 인증번호를 알려 줘도 된다',a:false,why:'비밀번호와 인증번호는 누가 물어도 알려 주지 않습니다.'},
+ {q:'전화 속 목소리가 분명히 우리 딸이면 바로 돈을 보내도 된다',a:false,why:'목소리는 AI로 흉내 낼 수 있습니다. 끊고, 저장해 둔 번호로 다시 겁니다.'},
+ {q:'AI 비서에게는 처음에 작은 일부터 맡기는 것이 좋다',a:true,why:'맞습니다. 작은 일로 손발을 맞춰 본 뒤에 늘려 갑니다.'},
+ {q:'기억 기능을 끄기만 하면 저장된 내용도 모두 지워진다',a:false,why:'끄기와 지우기는 다릅니다. 지울 것은 따로 지웁니다.'},
+ {q:'AI가 예약했다고 하면 확인하지 않아도 된다',a:false,why:'AI가 해 놓은 일은 예약 내역과 결제 내역을 내 눈으로 확인합니다.'}
+];
+
+let qi=0,qscore=0,qpicked=null;
+function drawQuiz(){
+ const box=document.getElementById('quiz');
+ if(qi>=QUIZ.length){
+  const msg=qscore===QUIZ.length?'두부 박사님이시네요. 가족 단체방에 자랑하셔도 됩니다.':qscore>=3?'거의 다 왔습니다. 아래 두부만 한 번 더 보세요.':'괜찮습니다. 그래서 이 페이지가 있습니다.';
+  box.innerHTML=`<div class="qtop"><span>30초 두부 퀴즈</span><b>끝</b></div><p class="qscore">${qscore}<small> / ${QUIZ.length}</small></p><p class="qend">${msg}</p><button class="qnext" type="button" data-again>다시 풀기</button>`;
+  return;
+ }
+ const it=QUIZ[qi];
+ const head=`<div class="qtop"><span>30초 두부 퀴즈</span><b>${qi+1} / ${QUIZ.length}</b></div><p class="qq">${esc(it.q)}</p>`;
+ if(qpicked===null){
+  box.innerHTML=head+`<div class="qbtns"><button class="qbtn" type="button" data-ans="o">O<small>맞다</small></button><button class="qbtn" type="button" data-ans="x">X<small>아니다</small></button></div>`;
+ }else{
+  const right=qpicked===it.a;
+  box.innerHTML=head+`<div class="qres"><strong class="${right?'ok':'no'}">${right?'정답입니다':'아깝습니다'} · 답은 ${it.a?'O':'X'}</strong><p>${esc(it.why)}</p><button class="qnext" type="button" data-next>${qi+1<QUIZ.length?'다음 문제':'결과 보기'}</button></div>`;
+ }
+}
+document.getElementById('quiz').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ans){qpicked=b.dataset.ans==='o';if(qpicked===QUIZ[qi].a)qscore++;}
+ else if('next' in b.dataset){qi++;qpicked=null;}
+ else if('again' in b.dataset){qi=0;qscore=0;qpicked=null;}
+ drawQuiz();
+});
+
+// 구민 AI 교실 다섯 교시
+const DOODLE={
+ phone:'<rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6M38 14c3 3 3 8 0 11M42 10c5 6 5 13 0 19"/>',
+ tofu:'<path d="M8 18l16-8 16 8v16l-16 8-16-8z"/><path d="M8 18l16 8 16-8M24 26v16"/>',
+ ear:'<path d="M6 10h28v20H18l-8 7v-7H6z"/><path d="M40 16l4-3M41 22h5M40 28l4 3M14 18h12M14 23h8"/>',
+ list:'<rect x="9" y="5" width="30" height="38" rx="3"/><path d="M15 15l3 3 5-6M27 15h7M15 27l3 3 5-6M27 27h7"/>',
+ box:'<path d="M6 20h36v22H6zM4 12h40v8H4zM19 28h10"/>'
+};
+const COURSE=[
+ {verb:'만나기',title:'AI에게 첫 말 걸기',sub:'전화 한 통, 문자 한 줄이면 됩니다',icon:'phone',c:'#5FA67A',
+  todo:['나라가 여는 「모두의 AI」 공식 누리집에서 시작 방법 고르기','궁금한 것 하나만 물어보기','주민등록번호와 비밀번호는 말하지 않기'],hw:'오늘 저녁 메뉴를 물어보기'},
+ {verb:'지키기',title:'두부 한 모 외우기',sub:'하세요 다섯, 하지 마세요 다섯',icon:'tofu',c:'#2F7D52',
+  todo:['연결은 꼭 필요한 것만 허용하기','‘허용’과 ‘동의’는 끝까지 읽고 누르기','인증번호는 누가 물어도 알려 주지 않기'],hw:'위의 30초 두부 퀴즈 다 맞히기'},
+ {verb:'가려듣기',title:'그럴듯해도 한 번 더',sub:'AI도 아는 척을 합니다',icon:'ear',c:'#0E6538',
+  todo:['숫자, 날짜, 금액은 해당 기관에서 다시 확인하기','가족 목소리 전화도 끊고 다시 걸기','피해가 생겼으면 112, 상담은 1394'],hw:'가족과 “급한 돈 전화는 끊고 다시 건다” 약속하기'},
+ {verb:'맡기기',title:'작은 일부터 시켜 보기',sub:'계획은 AI가, 결제는 내가',icon:'list',c:'#00559C',
+  todo:['어려운 안내문은 번호를 가리고 찍어 쉬운 말로 묻기','나들이 계획은 날짜, 인원, 예산부터 알려 주기','예약 확정과 결제는 내가 확인하기'],hw:'이번 주말 나들이 계획 받아 보기'},
+ {verb:'챙기기',title:'내 정보는 내가 정리',sub:'끄기는 지우기가 아닙니다',icon:'box',c:'#9C1B85',
+  todo:['AI가 무엇을 기억하는지 열어 보기','지울 것은 따로 지우기','부모님 휴대전화에 글씨 크기와 말로 묻기 설정해 드리기'],hw:'기억 목록에서 틀린 것 하나 고치기'}
+];
+
+let DONE=[];
+try{DONE=JSON.parse(localStorage.getItem('jn-course-done')||'[]')}catch(e){DONE=[]}
+if(!Array.isArray(DONE))DONE=[];
+function drawMap(){
+ document.getElementById('map').innerHTML=COURSE.map((w,i)=>{const d=DONE.includes(i);return `<article class="zone${d?' done':''}" style="--zc:${w.c}">
+<div class="zhead"><span class="znum">${i+1}</span><span class="zweek">교시</span><svg class="doodle" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DOODLE[w.icon]}</svg></div>
+<h3><b>${w.verb}</b> ${esc(w.title)}</h3><p class="zsub">${esc(w.sub)}</p>
+<ol>${w.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+<p class="zhw"><b>해 볼 한 가지</b> ${esc(w.hw)}</p>
+<button class="zbtn" type="button" data-week="${i}" aria-pressed="${d}">${d?'다 했어요 ✓':'다 했어요'}</button>
+</article>`}).join('');
+ const n=DONE.filter(i=>i<COURSE.length).length;
+ document.getElementById('mapcount').textContent=n===COURSE.length?'다섯 교시 완주! 박수':n+' / 5교시';
+ document.getElementById('mapfill').style.width=(n/COURSE.length*100)+'%';
+}
+document.getElementById('map').addEventListener('click',e=>{
+ const b=e.target.closest('[data-week]');if(!b)return;const i=+b.dataset.week;
+ DONE=DONE.includes(i)?DONE.filter(x=>x!==i):[...DONE,i];
+ try{localStorage.setItem('jn-course-done',JSON.stringify(DONE))}catch(err){}
+ drawMap();
+});
+
+const bigbtn=document.getElementById('bigbtn');
+let BIG=false;try{BIG=localStorage.getItem('jn-big')==='1'}catch(e){}
+function setBig(){document.documentElement.classList.toggle('big',BIG);bigbtn.setAttribute('aria-pressed',BIG);bigbtn.textContent=BIG?'글자 보통':'글자 크게'}
+bigbtn.addEventListener('click',()=>{BIG=!BIG;try{localStorage.setItem('jn-big',BIG?'1':'0')}catch(e){}setBig()});setBig();
+document.getElementById('sharebtn').addEventListener('click',async e=>{
+ const b=e.currentTarget,d={title:'중랑 AI랑',text:'놓치면 아까운 AI 사업과, 이럴 땐 이렇게 말하는 법',url:location.href};
+ try{if(navigator.share){await navigator.share(d);return}}catch(err){return}
+ let ok=false;try{await navigator.clipboard.writeText(location.href);ok=true}catch(err){}
+ b.textContent=ok?'주소를 복사했어요':'주소창의 주소를 복사하세요';setTimeout(()=>{b.textContent='가족에게 보내기'},2000);
+});
+function show(){
+ const id=location.hash==='#power'?'power':'money';
+ for(const t of['money','power']){
+  document.getElementById(t).hidden=t!==id;
+  document.getElementById('tab-'+t).setAttribute('aria-selected',t===id?'true':'false');
+ }
+}
+addEventListener('hashchange',show);show();drawPicks();draw();drawToday();drawSay();drawQuiz();drawMap();
+</script>
+</body>
+</html>
