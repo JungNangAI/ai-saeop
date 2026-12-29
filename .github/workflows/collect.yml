@@ -1,0 +1,26 @@
+name: AI 사업 모으기
+on:
+  workflow_dispatch:        # 단추를 눌러 바로 실행
+  schedule:
+    - cron: "0 22 * * 0"    # 매주 월요일 아침 7시(한국 시간)
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 모으기
+        env:
+          GOV24_KEY: ${{ secrets.GOV24_KEY }}
+        run: python collect.py
+      - name: 저장하기
+        run: |
+          git config user.name "ai-saeop-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add ai_saeop.json
+          git diff --cached --quiet || git commit -m "AI 사업 목록 갱신"
+          git push
