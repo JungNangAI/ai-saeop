@@ -6,7 +6,7 @@ from datetime import datetime, timezone, timedelta
 KEY = os.environ.get("GOV24_KEY", "").strip()
 BASE = os.environ.get("GOV24_BASE", "https://api.odcloud.kr/api")
 # 사업 이름과 목적 요약에서 찾는 낱말. 국가 사업은 이 두 칸만 보고, 서울시·중랑구 사업은 지원 내용 칸까지 봅니다.
-WORDS = re.compile(r"인공지능|(?<![A-Za-z])AI(?![A-Za-z])|챗봇|생성형|디지털배움터|디지털 역량|디지털 전환|스마트상점|정보화교육|정보화 교육")
+WORDS = re.compile(r"인공지능|(?<![A-Za-z])AI(?![A-Za-z])|챗봇|생성형|디지털배움터|디지털 역량|스마트상점|정보화교육|정보화 교육")
 SKIP = re.compile(r"방역|가축|양계|돼지|축산|조류|시료채취")   # 조류인플루엔자(AI), 인공수정(AI) 같은 것 거르기
 KEEP = ["서비스명", "서비스목적요약", "지원대상", "지원내용", "신청기한", "신청방법",
         "전화문의", "소관기관명", "부서명", "상세조회URL", "수정일시"]
