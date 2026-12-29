@@ -1,0 +1,18 @@
+{
+ "설명": "매주 반드시 열어 봐야 하는 곳. '방식'이 '목록'인 곳은 낱말 검색이 아니라 최근 글 제목을 차례로 훑습니다.",
+ "곳": [
+  {"기관":"국가","이름":"정부24 자동 수집 목록","주소":"https://raw.githubusercontent.com/JungNangAI/ai-saeop/main/ai_saeop.json","방식":"파일","꼭":true},
+  {"기관":"국가","이름":"정부24 전체 혜택","주소":"https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList","방식":"검색","낱말":["AI","인공지능","디지털","챗봇","정보화"],"꼭":false},
+  {"기관":"국가","이름":"정책브리핑 보도자료","주소":"https://www.korea.kr","방식":"목록","꼭":true},
+  {"기관":"국가","이름":"고용24 K-디지털 훈련","주소":"https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000423&systClId=SC00000197","방식":"안내","꼭":true},
+  {"기관":"국가","이름":"소상공인시장진흥공단 지원사업","주소":"https://www.semas.or.kr","방식":"목록","꼭":true},
+  {"기관":"국가","이름":"스마트상점 누리집 공고","주소":"https://www.sbiz.or.kr/smst/index.do","방식":"목록","꼭":true},
+  {"기관":"국가","이름":"모두의 AI 공식 누리집","주소":"https://ai4all.go.kr/page/service/all","방식":"안내","꼭":true},
+  {"기관":"국가","이름":"청년몽땅정보통 중앙정부 청년정책","주소":"https://youth.seoul.go.kr/infoData/youthPlcyInfo/list.do?key=2309160001","방식":"검색","낱말":["AI","인공지능","디지털"],"꼭":true},
+  {"기관":"서울시","이름":"내 손안에 서울","주소":"https://mediahub.seoul.go.kr","방식":"목록","꼭":true},
+  {"기관":"서울시","이름":"서울시 누리집 새소식","주소":"https://news.seoul.go.kr","방식":"목록","꼭":true},
+  {"기관":"서울시","이름":"청년몽땅정보통 공지·신청","주소":"https://youth.seoul.go.kr/index.do","방식":"목록","꼭":true},
+  {"기관":"서울시","이름":"청년취업사관학교 새싹 모집 과정","주소":"https://sesac.seoul.kr","방식":"목록","꼭":true},
+  {"기관":"중랑구","이름":"중랑구청 누리집 보도자료·새소식·고시공고","주소":"https://www.jungnang.go.kr","방식":"목록","낱말":["AI","인공지능","안심톡","돌봄로봇","랑랑이","스마트","디지털","챗봇","번역","정보화","체력장"],"꼭":true}
+ ]
+}
